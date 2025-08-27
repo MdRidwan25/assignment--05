@@ -1,0 +1,67 @@
+.logo{
+
+    width: 50px;
+height: 50px;
+
+}
+
+.logo-title{
+
+
+    color: rgba(0, 103, 71, 1);
+
+
+}
+/* Font Family Here */
+.title-font {
+  font-family: "Inter", sans-serif;
+  
+}
+
+
+.main-div{
+
+border: 2px solid red;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.div-left{
+
+display: flex;
+justify-items: center;
+align-items: center;
+gap: 10px;
+
+
+
+}
+
+
+.div-right{
+
+border: 2px solid red;
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+width: 400px;
+
+}
+
+.div-right div{
+
+width:123px ;
+height: 52px;
+}
+
+.div-right img{
+
+height: 30px;
+
+width:30px ;
+
+}
+
