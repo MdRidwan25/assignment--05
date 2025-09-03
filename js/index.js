@@ -1,192 +1,102 @@
-(function () {
-  "use strict";
 
-  const SELECTORS = {
-    card: ".card-item-ft",
-    title: ".midle-text-list h1",
-    number: ".stat .value",
-    favBtn: ".hrd-img i",
-    copyBtn: ".copy",
-    callBtn: ".call",
-    historyWrap: "#historyList",
-    clearHistoryBtn: "#clearHistory",
-    heartCount: "#heartCount",
-    callCount: "#coinCount",
-    copyCountSpan: "#heard-icon-bg span",
-  };
+ 
+  let heartCount = 0;
+  let coinCount = 100;
+  let likedServices = new Set();
+  let callHistory = [];
 
-  const KEYS = {
-    favs: "hotline-favs-v1",
-    history: "hotline-history-v1",
-    copyCount: "hotline-copycount-v1",
-  };
 
-  const $ = (s, root = document) => root.querySelector(s);
-  const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+  const heartCountEl = document.getElementById("heartCount");
+  const coinCountEl = document.getElementById("coinCount");
+  const historyList = document.getElementById("historyList");
+  const clearHistoryBtn = document.getElementById("clearHistory");
 
-  const slug = (s) =>
-    String(s || "")
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, "-")
-      .replace(/[^\w-]+/g, "");
 
-  const cleanNumber = (raw) => {
-    if (!raw) return "";
-    const t = String(raw).trim();
-    const keepPlus = t.startsWith("+");
-    const digits = t.replace(/[^\d]/g, "");
-    return keepPlus ? "+" + digits : digits;
-  };
-
-  const favSet = new Set(JSON.parse(localStorage.getItem(KEYS.favs) || "[]"));
-  const loadHistory = () =>
-    JSON.parse(localStorage.getItem(KEYS.history) || "[]");
-  const saveHistory = (arr) =>
-    localStorage.setItem(KEYS.history, JSON.stringify(arr));
-  const getCopyCount = () => Number(localStorage.getItem(KEYS.copyCount) || 0);
-  const setCopyCount = (n) => localStorage.setItem(KEYS.copyCount, String(n));
-
-  function getCardInfo(card) {
-    const name = $(SELECTORS.title, card)?.textContent?.trim() || "Unknown";
-    const numText = $(SELECTORS.number, card)?.textContent || "";
-    const num = cleanNumber(numText);
-    const id = `${slug(name)}-${num || "na"}`;
-    return { id, name, num };
+  function updateStats(){
+    heartCountEl.textContent = heartCount;
+    coinCountEl.textContent = coinCount;
   }
 
-  function paintFav(card, isFav) {
-    const icon = $(SELECTORS.favBtn, card);
-    card.classList.toggle("is-fav", !!isFav);
-    if (icon) {
-      icon.classList.toggle("fa-regular", !isFav);
-      icon.classList.toggle("fa-solid", !!isFav);
-      icon.setAttribute("aria-pressed", String(!!isFav));
-      icon.title = isFav ? "Remove from Favorites" : "Add to Favorites";
+
+  function renderHistory(){
+    historyList.innerHTML = "";
+    if(callHistory.length === 0){
+      historyList.innerHTML = "<p>No calls yet.</p>";
+      return;
     }
-  }
-
-  function updateHeartCounter() {
-    const el = $(SELECTORS.heartCount);
-    if (el) el.textContent = String(favSet.size);
-  }
-
-  function updateCallCounter() {
-    const el = $(SELECTORS.callCount);
-    if (el) el.textContent = String(loadHistory().length || 100);
-  }
-
-  function updateCopyCounter() {
-    const el = $(SELECTORS.copyCountSpan);
-    if (el) el.textContent = String(getCopyCount());
-  }
-
-  async function copy(text) {
-    if (!text) return;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-
-      const c = getCopyCount() + 1;
-      setCopyCount(c);
-      updateCopyCounter();
-    } catch (e) {
-      alert("Copy failed");
-    }
-  }
-
-  function renderHistory() {
-    const wrap = $(SELECTORS.historyWrap);
-    if (!wrap) return;
-    const list = loadHistory();
-    wrap.innerHTML = "";
-    list.forEach((item) => {
-      const row = document.createElement("div");
-      row.className = "call-history-list";
-      row.innerHTML = `
-        <div>
-          <h1 class="call-history-">${item.name}</h1>
-          <p>${item.num}</p>
-        </div>
-        <h4>${item.time}</h4>
-      `;
-      wrap.appendChild(row);
+    callHistory.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.textContent = `${item.serviceName} - ${item.number} (${item.timestamp})`;
+      historyList.appendChild(div);
     });
   }
 
-  const cards = $$(SELECTORS.card);
-  cards.forEach((card) => {
-    const { id } = getCardInfo(card);
-    card.dataset.id = id;
-    paintFav(card, favSet.has(id));
-  });
-  renderHistory();
-  updateHeartCounter();
-  updateCallCounter();
-  updateCopyCounter();
+  function attachEvents(){
+    document.querySelectorAll(".card-item").forEach(card => {
+      const serviceName = card.querySelector("h1").textContent.trim();
+      const number = card.querySelector(".value").textContent.trim();
 
-  document.addEventListener("click", (e) => {
-    const target = e.target;
-    const card = target.closest(SELECTORS.card);
+   
+      const likeBtn = card.querySelector(".hrd-img i");
+      likeBtn.addEventListener("click", () => {
+        if(likedServices.has(serviceName)){
+          likedServices.delete(serviceName);
+          heartCount--;
+          likeBtn.classList.remove("fa-solid");
+          likeBtn.classList.add("fa-regular");
+          likeBtn.style.color = "";
+        } else {
+          likedServices.add(serviceName);
+          heartCount++;
+          likeBtn.classList.remove("fa-regular");
+          likeBtn.classList.add("fa-solid");
+          likeBtn.style.color = "red";
+        }
+        updateStats();
+      });
 
-    if (target.closest(SELECTORS.favBtn) && card) {
-      const { id } = getCardInfo(card);
-      if (favSet.has(id)) favSet.delete(id);
-      else favSet.add(id);
-      localStorage.setItem(KEYS.favs, JSON.stringify([...favSet]));
-      paintFav(card, favSet.has(id));
-      updateHeartCounter();
-      return;
-    }
 
-    if (target.closest(SELECTORS.copyBtn) && card) {
-      const { num } = getCardInfo(card);
-      if (num) {
-        copy(num);
-      }
-      return;
-    }
+      const copyBtn = card.querySelector(".copy span");
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(number).then(()=>{
+          alert(`Copied: ${serviceName} - ${number}`);
+        }).catch(()=>{
+          alert("Clipboard not supported in this browser.");
+        });
+      });
 
-    if (target.closest(SELECTORS.callBtn) && card) {
-      const { name, num } = getCardInfo(card);
-      if (num) {
-        window.location.href = `tel:${num}`;
-        const list = loadHistory();
-        list.unshift({ name, num, time: new Date().toLocaleTimeString() });
-        saveHistory(list.slice(0, 100));
+      
+      const callBtn = card.querySelector(".call span");
+      callBtn.addEventListener("click", () => {
+        if(coinCount < 20){
+          alert("Insufficient coins! Need at least 20.");
+          return;
+        }
+        coinCount -= 20;
+        alert(`Calling ${serviceName}\nNumber: ${number}`);
+
+        const historyItem = {
+          serviceName: serviceName,
+          number: number,
+          timestamp: new Date().toLocaleTimeString()
+        };
+        callHistory.unshift(historyItem);
+        updateStats();
         renderHistory();
-        updateCallCounter();
-      }
-      return;
-    }
+      });
+    });
+  }
 
-    if (target.closest(SELECTORS.clearHistoryBtn)) {
-      saveHistory([]);
-      renderHistory();
-      updateCallCounter();
-      return;
-    }
+  
+  clearHistoryBtn.addEventListener("click", () => {
+    callHistory = [];
+    renderHistory();
+    alert("History cleared!");
   });
 
-  document.addEventListener("keydown", (e) => {
-    const t = e.target;
-    if (
-      t.closest(SELECTORS.favBtn) ||
-      t.closest(SELECTORS.copyBtn) ||
-      t.closest(SELECTORS.callBtn)
-    ) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        t.click();
-      }
-    }
-  });
-})();
+  
+  updateStats();
+  renderHistory();
+  attachEvents();
+
