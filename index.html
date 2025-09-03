@@ -1,74 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emergency Hotline</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency Hotline</title>
 
-<!-- Custom Css Linked Here -->
-<link rel="stylesheet" href="./styles/index.css">
-<!-- Custom JavaSctipt Linked Here -->
-<script src="./js/index.js"></script>
+  <!-- Custom Css Linked Here -->
+  <link rel="stylesheet" href="./styles/index.css"/>
 
-<!-- FontAwesome CDN Here -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- FontAwesome CDN Here -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 
-<!-- Font Family Linked Code Here -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-
-
+  <!-- Font Family -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
 </head>
 <body>
-    
 
+<!-- Header Section Start Here -->
+<section class="Header-Section">
+  <div class="div-left">
+    <div class="image-div"><img src="./assets/logo.png" alt=""/></div>
+    <div><h4 class="header-title"> Emergency <br/> Service </h4></div>
+  </div>
 
-<!-- Header Section Starts Here -->
+  <div class="div-right">
+    <div class="heard-icon-container">
+      <div class="heart-icon">
+        <div><span id="heartCount">0</span></div>
+        <div><img src="./assets/heart.png" alt=""/></div>
+      </div>
+    </div>
 
-<section class="header-main">
+    <div>
+      <div class="heart-icon" id="heard-icon-1">
+        <div><span id="coinCount">0</span></div>
+        <div><img src="./assets/coin.png" alt=""/></div>
+      </div>
+    </div>
 
-
-<div class="main-div title-font">
-
-
-<div class="div-left">
-
-<img src="./assets/logo.png" class="logo" alt="">
-<h1 class="logo-title ">Emergency <br> Service</h1>
-
-</div>
-<div class="div-right">
-
-<div>
-    <h1>0</h1>
-    <img src="./assets/heart.png" alt="">
-</div>
-<div>
-    <h1>100</h1>
-<img src="./assets/coin.png" alt="">
-
-
-
-</div>
-<div>
-<h1>2 Copy</h1>
-
-</div>
-
-</div>
-
-</div>
-
-
+    <div>
+      <div class="heart-icon" id="heard-icon-bg">
+        <div><span>0</span></div>
+        <div><h3>copy</h3></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-    <!-- Header Section End Here -->
+<!-- Banner Section Start Here -->
+<section class="banner-main">
+  <div class="image-div">
+    <img src="./assets/logo-dark.png" alt=""/>
+    <h1>জরুরি সেবা ডিরেক্টরি</h1>
+    <h5>Government Emergency Services at Your Fingertip – A Project by Government of the People’s Republic of Bangladesh</h5>
+  </div>
+</section>
+
+<!-- Card and history Section Start Here -->
+<section class="card-main">
+  <div class="right-div">
+
+    <!-- Card 1 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>জাতীয় জরুরি সেবা</h1>
+          <p>National Emergency</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">999</div>
+          <span class="badge">সর্বজনীন</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/police.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>পুলিশ</h1>
+          <p>Police</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">999</div>
+          <span class="badge">পুলিশ</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/fire-service.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>ফায়ার সার্ভিস</h1>
+          <p>Fire Service</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">999</div>
+          <span class="badge">ফায়ার</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/ambulance.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>অ্যাম্বুলেন্স</h1>
+          <p>Ambulance</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">1994-999999</div>
+          <span class="badge">স্বাস্থ্য</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>নারী ও শিশু সহায়তা</h1>
+          <p>Women & Child Helpline</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">109</div>
+          <span class="badge">সহায়তা</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>দুদক</h1>
+          <p>Anti-Corruption</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">106</div>
+          <span class="badge">সরকারি</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>বিদ্যুৎ বিভ্রাট</h1>
+          <p>Electricity Outage</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">16216</div>
+          <span class="badge">বিদ্যুৎ</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>ব্র্যাক</h1>
+          <p>Brac</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">16445</div>
+          <span class="badge">এনজিও</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="card-item-ft">
+      <div class="card-item">
+        <div class="card-item-img">
+          <div class="image-size"><img src="./assets/emergency.png" alt=""/></div>
+          <div class="hrd-img"><i class="fa-regular fa-heart"></i></div>
+        </div>
+
+        <div class="midle-text-list">
+          <h1>বাংলাদেশ রেলওয়ে</h1>
+          <p>Bangladesh Railway</p>
+        </div>
+
+        <div class="stat">
+          <div class="value">163</div>
+          <span class="badge">পরিবহন</span>
+        </div>
+
+        <div class="copy-call-main">
+          <div class="copy"><span><i class="fa-solid fa-copy"></i> copy</span></div>
+          <div class="call"><span><i class="fa-solid fa-phone"></i> Call</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Left: Call History -->
+  <div class="left-div">
+    <div class="call-history-card">
+      <div><span><h1 class="history-title"><i class="fa-solid fa-clock"></i>  Call History</h1></span></div>
+      <div class="btn">
+        <button class="btn-clear" id="clearHistory">Clear</button>
+      </div>
+    </div>
+
+    <!-- JS will render history here -->
+    <div class="call-hisroty-main" id="historyList"></div>
+  </div>
+</section>
+<!-- Card and history Section End Here -->
 
 
 
 
+<script src="./js/index.js"></script>
 
 </body>
 </html>

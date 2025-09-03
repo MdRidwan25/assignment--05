@@ -1,67 +1,400 @@
-.logo{
-
-    width: 50px;
-height: 50px;
-
-}
-
-.logo-title{
-
-
-    color: rgba(0, 103, 71, 1);
-
-
-}
-/* Font Family Here */
-.title-font {
+body {
+  margin: 0;
   font-family: "Inter", sans-serif;
+  background: #f9fafb;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+}
+
+
+
+/* Header Section Styles Start Here */
+
+.Header-Section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 10px;
+}
+
+.div-left img {
+  height: 50px;
+
+  width: 50px;
+}
+
+.div-left h4 {
+  font-size: 20px;
+}
+
+.div-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heart-icon img {
+  height: 30px;
+  width: 30px;
+}
+
+.heart-icon span {
+  height: 20px;
+
+  width: 12px;
+
+  font-size: 20px;
+  font-weight: 700;
+}
+.heart-icon {
+  width: 123px;
+  height: 52px;
+  border-radius: 30px;
+}
+
+.heart-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.div-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#heard-icon-1 {
+  background: rgba(65, 255, 107, 0.1);
+}
+
+.header-title {
+  color: rgba(0, 103, 71, 1);
+}
+
+#heard-icon-bg {
+  background: rgba(0, 166, 62, 1);
+}
+
+/* Header Section Styles End Here*/
+
+/* Banner Section Styles Start Here  */
+
+.banner-main {
+  height: 240px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(1.251827359199524, 49.64006805419922, 34.606834411621094, 1),
+    rgba(0, 103, 71, 1) 50%,
+    rgba(1, 50, 35, 1) 100%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.image-div img {
+  width: 92px;
+  height: 92px;
+}
+
+/* Banner Section Styles End Here */
+
+/*Card and history Section Styles Start Here */
+
+.card-main {
+  height: 1140px;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+
+  gap: 10px;
+}
+
+.right-div {
+  width: 1370px;
+  height: 1140px;
+  border: 2px solid red;
+
+
+}
+
+.left-div {
+  width: 400px;
   
+  border: 2px solid red;
 }
 
-
-.main-div{
-
-border: 2px solid red;
-display: flex;
-justify-content: space-between;
-align-items: center;
+.card-item {
+  width: 320px;
+  height: 320px;
 }
 
-.div-left{
+.card-item-img {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-display: flex;
-justify-items: center;
-align-items: center;
-gap: 10px;
+  height: 60px;
 
-
-
+  padding: 5px;
 }
 
-
-.div-right{
-
-border: 2px solid red;
-
-display: flex;
-justify-content: space-between;
-align-items: center;
-
-width: 400px;
-
+.image-size {
+  height: 50px;
+  width: 50px;
+  border-radius: 16px;
+  background: rgba(255, 227, 226, 1);
+  text-align: center;
 }
 
-.div-right div{
+.card-item-img img {
+  height: 32px;
+  width: 32px;
+  margin-top: 5px;
+}
 
-width:123px ;
+.card-item-ft {
+  border-radius: 12px;
+
+  box-shadow: 0px 2px 3px 0px rgba(0, 0, 0, 0.15);
+  background: var(--White, rgba(255, 255, 255, 1));
+
+  width: 320px;
+  height: 320px;
+  padding: 20px;
+}
+
+.midle-text-list h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 0px;
+}
+
+.last-text-list {
+  margin-top: 30px;
+
+  line-height: 15px;
+}
+
+.value {
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1;
+
+  margin-bottom: 6px;
+}
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 99px;
+  user-select: none;
+  border-radius: 9999px;
+  background: var(--Gray-Light, rgba(242, 242, 242, 1));
+}
+
+.copy-call-main {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  gap: 10px;
+}
+
+.copy {
+  width: 182.33px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--Stroke, rgba(212, 214, 213, 1));
+  border-radius: 8px;
+  background: var(--White, rgba(255, 255, 255, 1));
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.call {
+  width: 182.33px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(0, 166, 62, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right-div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/*Card and history Section Styles End Here */
+
+
+
+
+/* Call History Section Styles Here */
+
+
+.btn-clear{
+
+
+width: 114px;
+
 height: 52px;
+border-radius: 50px;
+
+color: white;
+
+background-color: #00A63E;
+
+border: none;
+
 }
 
-.div-right img{
 
-height: 30px;
 
-width:30px ;
+.history-title{
+
+  font-size: 20px;
+font-weight: 700;
+line-height: 28px;
+
 
 }
 
+
+
+
+.call-history-list{
+
+
+display: flex;
+
+}
+
+.call-history-card{
+
+
+
+height: 52px;
+width: 352px;
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+
+}
+
+
+
+.call-history-list{
+
+margin-top: 16px;
+
+display: flex;
+justify-content: space-between;
+
+border-radius: 8px;
+
+
+background-color: rgb(247, 247, 250)rgb(247, 247, 250);
+
+
+
+}
+
+.call-history-title{
+
+font-size: 18px;
+
+
+}
+
+.call-hisroty-main{
+
+width: 352px;
+height: 86px;
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .div-right {
+    width: 300px;
+  }
+
+  .heard-icon-container {
+    padding: 10px;
+  }
+
+  .heart-icon {
+    height: 50px;
+    width: 85px;
+  }
+
+  .right-div {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 15px;
+  }
+
+  .card-item-ft {
+    width: 400px;
+  }
+
+  .card-item {
+    width: 400px;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  
+.left-div{
+
+  display: none;
+
+}
+  
+
+
+}
